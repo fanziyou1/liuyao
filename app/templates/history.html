@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}历史记录 · 六爻占卜{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>历史记录 <span class="count-badge">共 {{ total }} 条</span></h2>
+  <form class="hexa-search-row" method="get" action="/history">
+    <input type="search" name="q" value="{{ q }}" maxlength="100"
+           placeholder="按占问事项搜索，如：工作、感情…（留空显示全部）">
+    <button class="btn btn-primary" type="submit">搜索</button>
+    {% if q %}<a class="btn" href="/history">清除</a>{% endif %}
+  </form>
+  {% if items %}
+  <table class="history-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>卦名</th>
+        <th>占问事项</th>
+        <th>动/静</th>
+        <th>解读</th>
+        <th>时间</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.id }}</td>
+        <td><a href="/divinations/{{ item.id }}">{{ item.gua_name }}</a></td>
+        <td>{{ item.question or "—" }}</td>
+        <td>{% if item.has_changed %}动卦{% else %}静卦{% endif %}</td>
+        <td>
+          {% if item.interpretation_source == "ai" %}AI 解读
+          {% elif item.interpretation_source == "fallback" %}降级解读
+          {% else %}未解读{% endif %}
+        </td>
+        <td>{{ item.created_at[:19].replace("T", " ") }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="pager">
+    {% if offset > 0 %}
+      <a class="btn" href="/history?limit={{ limit }}&offset={{ [offset - limit, 0] | max }}&q={{ q | urlencode }}">上一页</a>
+    {% endif %}
+    {% if offset + limit < total %}
+      <a class="btn" href="/history?limit={{ limit }}&offset={{ offset + limit }}&q={{ q | urlencode }}">下一页</a>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="hint">{% if q %}没有匹配「{{ q }}」的卦例。<a href="/history">查看全部</a>{% else %}暂无卦例，<a href="/">去起一卦</a>。{% endif %}</p>
+  {% endif %}
+</section>
+{% endblock %}

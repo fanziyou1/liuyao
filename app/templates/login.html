@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}登录 · 六爻占卜{% endblock %}
+{% block content %}
+<section class="card auth-card">
+  <h2>登录 / 注册</h2>
+  <div id="auth-tabs" class="mode-tabs">
+    <button class="tab active" data-mode="login" type="button">登录</button>
+    <button class="tab" data-mode="register" type="button">注册</button>
+  </div>
+
+  <form id="auth-form" class="auth-form">
+    <label>
+      <span>用户名</span>
+      <input type="text" id="auth-username" autocomplete="username"
+             minlength="2" maxlength="64" placeholder="2~64 个字符" required>
+    </label>
+    <label>
+      <span>密码</span>
+      <input type="password" id="auth-password" autocomplete="current-password"
+             minlength="6" maxlength="128" placeholder="至少 6 位" required>
+    </label>
+    <p id="auth-error" class="form-error" hidden></p>
+    <button class="btn btn-primary" id="btn-auth-submit" type="submit">登录</button>
+  </form>
+  <p class="hint">注册后即可摇卦、AI 解读并保存历史记录；历史卦例仅自己可见。</p>
+</section>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ detail.chart.original.name }} · 卦象 · 六爻占卜{% endblock %}
+
+{% macro yao_row(gua, index, show_marks=True) %}
+{% set yao = gua.yaos[index] %}
+<div class="yao-row{% if yao.is_moving %} moving{% endif %}{% if yao.is_shi %} shi{% endif %}{% if yao.is_ying %} ying{% endif %}">
+  <span class="liushen">{{ yao.liushen }}</span>
+  <span class="liuqin">{{ yao.liuqin }}</span>
+  <span class="ganzhi">{{ yao.stem }}{{ yao.branch }}</span>
+  <span class="mark">{% if yao.is_shi %}世{% elif yao.is_ying %}应{% else %}&nbsp;{% endif %}</span>
+  <span class="yao-symbol">
+    {% if yao.yao_type.is_yin() %}
+      <span class="yin-line"><i></i><i></i></span>
+    {% else %}
+      <span class="yang-line"></span>
+    {% endif %}
+  </span>
+  {% if show_marks %}
+  <span class="moving-mark">{% if yao.is_moving %}{% if yao.yao_type == 9 %}○{% else %}✕{% endif %}{% else %}&nbsp;{% endif %}</span>
+  {% else %}
+  <span class="moving-mark">&nbsp;</span>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% block content %}
+<section class="card">
+  <h2>{{ detail.chart.original.name }}
+    {% if detail.chart.changed %}<span class="changed-arrow">→ {{ detail.chart.changed.name }}</span>{% endif %}
+  </h2>
+  <p class="chart-meta">
+    {{ detail.chart.meta.year_ganzhi }}年 {{ detail.chart.meta.month_ganzhi }}月 {{ detail.chart.meta.day_ganzhi }}日 ·
+    {{ detail.chart.original.palace }}宫（{{ detail.chart.original.palace_element }}）·
+    {% if detail.chart.meta.question %}占问：{{ detail.chart.meta.question }} ·{% endif %}
+    起卦于 {{ detail.chart.meta.created_at }}
+  </p>
+  {% if original_guaci %}
+  <p class="guaci">《周易》卦辞：{{ original_guaci }}</p>
+  {% endif %}
+
+  <div class="gua-grid">
+    <div class="gua-block">
+      <h3>主卦 · {{ detail.chart.original.name }}</h3>
+      <div class="gua-lines">
+        {% for i in range(5, -1, -1) %}{{ yao_row(detail.chart.original, i) }}{% endfor %}
+      </div>
+    </div>
+    {% if detail.chart.changed %}
+    <div class="gua-block changed-block">
+      <h3>变卦 · {{ detail.chart.changed.name }}</h3>
+      <div class="gua-lines">
+        {% for i in range(5, -1, -1) %}{{ yao_row(detail.chart.changed, i, show_marks=False) }}{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+  {% if not detail.chart.changed %}<p class="hint">无动爻，为静卦。</p>{% endif %}
+</section>
+
+<section class="card" id="interpretation-card">
+  <h2>解读</h2>
+  <div id="interpretation-area"
+       data-divination-id="{{ divination_id }}">
+    {% if detail.interpretation %}
+      <div id="interpretation-body"></div>
+    {% else %}
+      <p class="hint" id="interpretation-placeholder">尚未生成解读。点击下方按钮开始 AI 解读。</p>
+    {% endif %}
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="btn-interpret" type="button"
+            data-divination-id="{{ divination_id }}">AI 解读</button>
+    <button class="btn" id="btn-regenerate" type="button"
+            data-divination-id="{{ divination_id }}" hidden>重新生成</button>
+    <a class="btn" id="btn-export" href="/api/divinations/{{ divination_id }}/export">导出卦例</a>
+  </div>
+  <div id="interpretation-history"></div>
+</section>
+
+<script type="application/json" id="chart-data">{{ detail_json | safe }}</script>
+{% endblock %}

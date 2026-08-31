@@ -1,0 +1,24 @@
+[project]
+name = "liuyao-divination"
+version = "0.1.0"
+description = "六爻占卜 Web 应用：排盘算法 + AI 结构化解读 + SQLite 持久化"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["app"]
+omit = [
+    "app/templates/*",
+    "app/static/*",
+]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true

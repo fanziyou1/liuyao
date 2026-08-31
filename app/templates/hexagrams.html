@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}六十四卦查询 · 六爻占卜{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>六十四卦查询</h2>
+
+  <div class="mode-tabs" id="hexa-tabs">
+    <button type="button" class="tab active" data-mode="search">按卦名查询</button>
+    <button type="button" class="tab" data-mode="draw">画爻查询</button>
+  </div>
+
+  <!-- 卦名搜索模式 -->
+  <div id="hexa-search-panel">
+    <p class="hint">输入卦名关键词（如「乾」「大有」「天风」），留空列出全部六十四卦。</p>
+    <div class="hexa-search-row">
+      <input type="text" id="hexa-query" maxlength="20" placeholder="卦名关键词，如：大有">
+      <button class="btn btn-primary" id="btn-hexa-search" type="button">搜索</button>
+    </div>
+    <div id="hexa-results">
+      <p class="hint">尚未搜索。</p>
+    </div>
+  </div>
+
+  <!-- 画爻查询模式 -->
+  <div id="hexa-draw-panel" hidden>
+    <p class="hint">点击爻位切换阴阳（自下而上为初爻→上爻），画好后查询对应卦象。</p>
+    <div class="draw-yaos" id="draw-yaos">
+      <div class="draw-row" data-index="5"><span class="pos-label">上爻</span><span class="draw-symbol"></span></div>
+      <div class="draw-row" data-index="4"><span class="pos-label">五爻</span><span class="draw-symbol"></span></div>
+      <div class="draw-row" data-index="3"><span class="pos-label">四爻</span><span class="draw-symbol"></span></div>
+      <div class="draw-row" data-index="2"><span class="pos-label">三爻</span><span class="draw-symbol"></span></div>
+      <div class="draw-row" data-index="1"><span class="pos-label">二爻</span><span class="draw-symbol"></span></div>
+      <div class="draw-row" data-index="0"><span class="pos-label">初爻</span><span class="draw-symbol"></span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-draw-lookup" type="button">查询卦象</button>
+      <button class="btn" id="btn-draw-reset" type="button">重置</button>
+    </div>
+  </div>
+
+  <div class="form-error" id="hexa-error" hidden></div>
+</section>
+
+<section class="card" id="hexa-detail-card" hidden>
+  <h2 id="hexa-detail-title"></h2>
+  <p class="chart-meta" id="hexa-detail-meta"></p>
+  <p class="guaci" id="hexa-detail-guaci"></p>
+  <div class="gua-lines" id="hexa-detail-lines"></div>
+  <p class="hint">查询卦不含动爻与六神（六神依起卦日干排定，见排盘页）。</p>
+</section>
+{% endblock %}

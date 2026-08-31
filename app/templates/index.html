@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}起卦 · 六爻占卜{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>起卦</h2>
+  <div class="form-row">
+    <label for="question">占问事项（可选）</label>
+    <input type="text" id="question" maxlength="200" placeholder="如：近期工作变动吉凶如何？">
+  </div>
+
+  <div class="mode-tabs" id="mode-tabs">
+    <button type="button" class="tab active" data-mode="cast">摇卦</button>
+    <button type="button" class="tab" data-mode="manual">手动录卦</button>
+  </div>
+
+  <!-- 摇卦模式 -->
+  <div id="cast-panel">
+    <p class="hint">点击「开始摇卦」，模拟三枚铜钱掷摇六次，自初爻至上爻成卦。</p>
+    <div class="coins" id="coins">
+      <div class="coin" data-coin="0"><span class="coin-face">字</span></div>
+      <div class="coin" data-coin="1"><span class="coin-face">字</span></div>
+      <div class="coin" data-coin="2"><span class="coin-face">字</span></div>
+    </div>
+    <div class="cast-progress" id="cast-progress"></div>
+    <!-- 六爻结果槽：上爻在最上、初爻在最下；data-index 0=初爻 -->
+    <div class="yao-slots" id="yao-slots">
+      <div class="yao-slot" data-pos="6"><span class="pos-label">上爻</span><span class="yao-result" data-index="5"></span></div>
+      <div class="yao-slot" data-pos="5"><span class="pos-label">五爻</span><span class="yao-result" data-index="4"></span></div>
+      <div class="yao-slot" data-pos="4"><span class="pos-label">四爻</span><span class="yao-result" data-index="3"></span></div>
+      <div class="yao-slot" data-pos="3"><span class="pos-label">三爻</span><span class="yao-result" data-index="2"></span></div>
+      <div class="yao-slot" data-pos="2"><span class="pos-label">二爻</span><span class="yao-result" data-index="1"></span></div>
+      <div class="yao-slot" data-pos="1"><span class="pos-label">初爻</span><span class="yao-result" data-index="0"></span></div>
+    </div>
+    <button class="btn btn-primary" id="btn-cast" type="button">开始摇卦</button>
+  </div>
+
+  <!-- 手动模式 -->
+  <div id="manual-panel" hidden>
+    <p class="hint">逐爻选择属性（自上而下为上爻→初爻），对应线下摇卦结果。</p>
+    <div class="manual-yaos" id="manual-yaos">
+      <div class="manual-row"><label>上爻</label>
+        <select data-index="5">
+          <option value="7">少阳 ⚊ (7)</option>
+          <option value="8">少阴 ⚋ (8)</option>
+          <option value="9">老阳 ⭯○ (9 动)</option>
+          <option value="6">老阴 ✕ (6 动)</option>
+        </select>
+      </div>
+      <div class="manual-row"><label>五爻</label>
+        <select data-index="4">
+          <option value="7">少阳 ⚊ (7)</option>
+          <option value="8">少阴 ⚋ (8)</option>
+          <option value="9">老阳 ⭯○ (9 动)</option>
+          <option value="6">老阴 ✕ (6 动)</option>
+        </select>
+      </div>
+      <div class="manual-row"><label>四爻</label>
+        <select data-index="3">
+          <option value="7">少阳 ⚊ (7)</option>
+          <option value="8">少阴 ⚋ (8)</option>
+          <option value="9">老阳 ⭯○ (9 动)</option>
+          <option value="6">老阴 ✕ (6 动)</option>
+        </select>
+      </div>
+      <div class="manual-row"><label>三爻</label>
+        <select data-index="2">
+          <option value="7">少阳 ⚊ (7)</option>
+          <option value="8">少阴 ⚋ (8)</option>
+          <option value="9">老阳 ⭯○ (9 动)</option>
+          <option value="6">老阴 ✕ (6 动)</option>
+        </select>
+      </div>
+      <div class="manual-row"><label>二爻</label>
+        <select data-index="1">
+          <option value="7">少阳 ⚊ (7)</option>
+          <option value="8">少阴 ⚋ (8)</option>
+          <option value="9">老阳 ⭯○ (9 动)</option>
+          <option value="6">老阴 ✕ (6 动)</option>
+        </select>
+      </div>
+      <div class="manual-row"><label>初爻</label>
+        <select data-index="0">
+          <option value="7">少阳 ⚊ (7)</option>
+          <option value="8">少阴 ⚋ (8)</option>
+          <option value="9">老阳 ⭯○ (9 动)</option>
+          <option value="6">老阴 ✕ (6 动)</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btn-manual" type="button">提交排盘</button>
+  </div>
+
+  <div class="form-error" id="form-error" hidden></div>
+</section>
+{% endblock %}

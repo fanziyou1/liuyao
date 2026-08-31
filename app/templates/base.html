@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}六爻占卜{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="nav-logo" href="/">☯ 六爻占卜</a>
+      <div class="nav-links">
+        <a href="/">起卦</a>
+        <a href="/hexagrams">六十四卦</a>
+        <a href="/history">历史记录</a>
+        {% if current_user %}
+          <span class="nav-user">👤 {{ current_user.username }}</span>
+          <button class="btn btn-link" id="btn-logout" type="button">登出</button>
+        {% else %}
+          <a href="/login">登录</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">六爻占卜 · 排盘基于传统纳甲筮法 · 解读仅供参考</footer>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
