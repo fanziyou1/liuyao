@@ -42,7 +42,7 @@ python run.py
 pytest --cov=app --cov-report=term-missing
 ```
 
-覆盖率目标 ≥80%（当前 98%+，753 个用例）。测试基座已隔离本地 `.env`（清空 LLM Key、固定会话密钥），保证离线可复现。
+覆盖率阈值 80%（当前约 96.8%，960 个用例，全量回归约 7 秒）。测试基座已隔离本地 `.env`（清空 LLM Key、固定会话密钥），使用内存 SQLite 与 FakeLLM，保证离线可复现。
 
 ## 项目结构
 
